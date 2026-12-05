@@ -1,0 +1,21 @@
+{
+ "name": "우리 아들 SISI를 위한 영어 단어 연습장",
+ "short_name": "SISI 영어단어",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#ffd84d",
+ "theme_color": "#ffd84d",
+ "icons": [
+  {
+   "src": "icon.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "apple-touch-icon.png",
+   "sizes": "180x180",
+   "type": "image/png"
+  }
+ ]
+}
