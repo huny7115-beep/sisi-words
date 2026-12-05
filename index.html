@@ -208,6 +208,9 @@ input[type=range]{width:100%;height:44px;accent-color:var(--acc)}
 .ldots.bad{animation:shake .4s}@keyframes shake{20%,60%{transform:translateX(-10px)}40%,80%{transform:translateX(10px)}}
 .lmsg{min-height:26px;color:var(--bad);font-family:Jua,sans-serif;font-size:18px;margin-bottom:8px}
 .lpad{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.lpad button{height:clamp(64px,10vh,84px);border-radius:22px;background:var(--paper);font:800 32px Nunito,sans-serif;box-shadow:0 5px 0 light-dark(#e0b400,#0a0d24)}.lpad button:active{transform:translateY(3px);box-shadow:0 2px 0 light-dark(#e0b400,#0a0d24)}
+.homeb{position:absolute;top:clamp(18px,4vw,36px);right:76px;width:48px;height:48px;border-radius:50%;background:var(--paper);color:var(--ink);display:grid;place-items:center;padding:0;box-shadow:0 4px 0 light-dark(#e0b400,#0a0d24);z-index:2}.homeb[hidden]{display:none}.homeb svg{width:28px;height:28px}
+#app:not([data-v=home]) .top{padding-right:128px}
+@media(min-width:760px){.homeb{width:56px;height:56px;right:88px}#app:not([data-v=home]) .top{padding-right:140px}}
 /* ---- 패드 ---- */
 button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 body{-webkit-text-size-adjust:100%}
@@ -237,7 +240,7 @@ body{-webkit-text-size-adjust:100%}
   <div class="lpad"><button data-k="1" aria-label="1">1</button><button data-k="2" aria-label="2">2</button><button data-k="3" aria-label="3">3</button><button data-k="4" aria-label="4">4</button><button data-k="5" aria-label="5">5</button><button data-k="6" aria-label="6">6</button><button data-k="7" aria-label="7">7</button><button data-k="8" aria-label="8">8</button><button data-k="9" aria-label="9">9</button><span></span><button data-k="0" aria-label="0">0</button><button data-k="del" aria-label="지우기" style="font:400 22px Jua,sans-serif">지우기</button></div>
  </div>
 </div>
-<div class="wrap" style="position:relative"><button class="gear" id="gear" aria-label="설정" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M19.4 13a7.6 7.6 0 0 0 0-2l2.1-1.6-2-3.5-2.5 1a7.4 7.4 0 0 0-1.7-1L15 3.3h-4l-.4 2.6a7.4 7.4 0 0 0-1.7 1l-2.5-1-2 3.5L6.6 11a7.6 7.6 0 0 0 0 2l-2.1 1.6 2 3.5 2.5-1a7.4 7.4 0 0 0 1.7 1l.4 2.6h4l.4-2.6a7.4 7.4 0 0 0 1.7-1l2.5 1 2-3.5zM13 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7z" transform="translate(-1 0)"/></svg></button><div id="app"><h1>영어 단어 연습장</h1></div></div>
+<div class="wrap" style="position:relative"><button class="homeb" id="homeb" aria-label="처음 화면으로" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3.2 2.5 11.4l1.3 1.5 1.7-1.5V20a1 1 0 0 0 1 1h4.2v-5.5h2.6V21h4.2a1 1 0 0 0 1-1v-8.6l1.7 1.5 1.3-1.5z"/></svg></button><button class="gear" id="gear" aria-label="설정" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M19.4 13a7.6 7.6 0 0 0 0-2l2.1-1.6-2-3.5-2.5 1a7.4 7.4 0 0 0-1.7-1L15 3.3h-4l-.4 2.6a7.4 7.4 0 0 0-1.7 1l-2.5-1-2 3.5L6.6 11a7.6 7.6 0 0 0 0 2l-2.1 1.6 2 3.5 2.5-1a7.4 7.4 0 0 0 1.7 1l.4 2.6h4l.4-2.6a7.4 7.4 0 0 0 1.7-1l2.5 1 2-3.5zM13 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7z" transform="translate(-1 0)"/></svg></button><div id="app"><h1>영어 단어 연습장</h1></div></div>
 <div class="veil" id="set" hidden></div>
 <svg width="0" height="0" style="position:absolute"><defs>
 <symbol id="kflag" viewBox="0 0 36 24"><rect x=".3" y=".3" width="35.4" height="23.4" rx="2" fill="#fff" stroke="#c9ccd8" stroke-width=".6"/><g transform="translate(18 12)"><g transform="rotate(33.69)"><circle r="6" fill="#0047a0"/><path d="M-6 0A6 6 0 0 1 6 0A3 3 0 0 0 0 0A3 3 0 0 1 -6 0Z" fill="#cd2e3a"/></g><g fill="#111"><g transform="rotate(-146.31)"><rect x="9.6" y="-3" width="1" height="6"/><rect x="11.1" y="-3" width="1" height="6"/><rect x="12.6" y="-3" width="1" height="6"/></g><g transform="rotate(-33.69)"><rect x="9.6" y="-3" width="1" height="2.6"/><rect x="9.6" y=".4" width="1" height="2.6"/><rect x="11.1" y="-3" width="1" height="6"/><rect x="12.6" y="-3" width="1" height="2.6"/><rect x="12.6" y=".4" width="1" height="2.6"/></g><g transform="rotate(33.69)"><rect x="9.6" y="-3" width="1" height="2.6"/><rect x="9.6" y=".4" width="1" height="2.6"/><rect x="11.1" y="-3" width="1" height="2.6"/><rect x="11.1" y=".4" width="1" height="2.6"/><rect x="12.6" y="-3" width="1" height="2.6"/><rect x="12.6" y=".4" width="1" height="2.6"/></g><g transform="rotate(146.31)"><rect x="9.6" y="-3" width="1" height="6"/><rect x="11.1" y="-3" width="1" height="2.6"/><rect x="11.1" y=".4" width="1" height="2.6"/><rect x="12.6" y="-3" width="1" height="6"/></g></g></g></symbol>
@@ -539,12 +542,13 @@ function quiz(){
 
 const UCOL=[25,250,155,300,70,350,200,275,120,45].map(h=>`oklch(0.6 0.085 ${h})`);
 const ucol=u=>UCOL[(parseInt(u.replace(/\D/g,''))-1)%UCOL.length];
+const homeb=document.getElementById('homeb');homeb.addEventListener('click',()=>go({view:'home'}));
 let S={view:'home'};
 const go=o=>{stopT();S=o;render();window.scrollTo(0,0)};
 const chap=()=>CHAPTERS.find(c=>c.id===S.cid);
 const head=(t,sub,back='home')=>`<div class="top"><button class="back" data-go="${back}">← 뒤로</button><div class="grow"><h2>${t}</h2>${sub?`<div class="sub">${sub}</div>`:''}</div></div>`;
 
-function render(){app.dataset.v=S.view;app.innerHTML=({home,review,lessons,chapter,cards,sent,test,wrong,flash,quiz})[S.view]()}
+function render(){app.dataset.v=S.view;homeb.hidden=S.view==='home';app.innerHTML=({home,review,lessons,chapter,cards,sent,test,wrong,flash,quiz})[S.view]()}
 
 function home(){
   const star='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7-6.2-3.7-6.2 3.7 1.6-7L2 9.2l7.1-.6z"/></svg>';
